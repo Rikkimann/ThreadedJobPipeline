@@ -9,7 +9,7 @@ public class SlavesFromMaster extends Thread {
     private BooleanWrapper done;
     private Object jobListLock;
 
-    public SlavesFromMaster(JobList jobs, BufferedReader br,  BooleanWrapper done,  Object jobListLock) {
+    public SlavesFromMaster(JobList jobs, BufferedReader br, BooleanWrapper done, Object jobListLock) {
         this.jobs = jobs;
         this.br = br;
         this.done = done;
@@ -20,10 +20,10 @@ public class SlavesFromMaster extends Thread {
     public void run() {
         System.out.println("SlavesFromMaster thread started.");
         String[] job;
-        while(!done.getBool()) {
+        while (!done.getBool()) {
             try {
                 String line = br.readLine();
-                if(line.equals("Done!")) {
+                if (line.equals("Done!")) {
                     done.setBool(true);
                     System.out.println("All jobs recieved");
                 } else {
